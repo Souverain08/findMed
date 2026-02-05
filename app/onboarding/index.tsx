@@ -1,5 +1,5 @@
 import OnboardingPagination from "@/components/OnboardingPagination";
-import { AppColors } from "@/constants/colors";
+import AntDesign from "@expo/vector-icons/AntDesign";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import React, { useRef, useState } from "react";
@@ -7,7 +7,6 @@ import {
   Dimensions,
   FlatList,
   Image,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -70,36 +69,46 @@ export default function OnboardingIndex() {
   };
 
   const handleFinish = () => {
-    // Navigate to main app (tabs)
-    router.replace("/(tabs)");
+    // Navigate to auth login
+    router.replace("/auth/login");
   };
 
   const renderItem = ({ item }: { item: OnboardingScreen }) => (
-    <View style={[styles.screenContainer, { width }]}>
+    <View className="items-center justify-center px-6" style={{ width }}>
       {/* Image Container */}
-      <View style={styles.imageContainer}>
-        <Image source={item.image} style={styles.image} resizeMode="contain" />
+      <View className="w-full h-[390px] items-center justify-center">
+        <Image
+          source={item.image}
+          className="w-full h-full"
+          resizeMode="contain"
+        />
       </View>
 
       {/* Text Content */}
-      <View style={styles.textContainer}>
-        <Text style={styles.title}>{item.title}</Text>
-        <Text style={styles.titleHighlight}>{item.titleHighlight}</Text>
-        <Text style={styles.description}>{item.description}</Text>
+      <View className="items-center">
+        <Text className="text-text-primary text-4xl font-bold text-center">
+          {item.title}
+        </Text>
+        <Text className="text-primary text-4xl font-bold text-center mb-3">
+          {item.titleHighlight}
+        </Text>
+        <Text className="text-text-secondary text-base text-center leading-6 px-4">
+          {item.description}
+        </Text>
       </View>
     </View>
   );
 
   return (
-    <View style={styles.container}>
+    <View className="flex-1 bg-background-primary">
       <StatusBar style="light" />
 
       {/* Logo */}
-      <View style={styles.logoContainer}>
-        <View style={styles.logoIcon}>
-          <Text style={styles.logoEmoji}>💊</Text>
+      <View className="absolute top-16 left-0 right-0 z-10 flex-row items-center justify-center">
+        <View className="w-10 h-10 bg-primary rounded-xl items-center justify-center mr-3">
+          <Text className="text-2xl font-bold">💊</Text>
         </View>
-        <Text style={styles.logoText}>PharmaFind</Text>
+        <Text className="text-text-primary text-2xl font-bold">PharmaFind</Text>
       </View>
 
       {/* Onboarding Screens */}
@@ -116,9 +125,9 @@ export default function OnboardingIndex() {
       />
 
       {/* Bottom Section */}
-      <View style={styles.bottomSection}>
+      <View className="px-6 pb-12">
         {/* Pagination Dots */}
-        <View style={styles.paginationContainer}>
+        <View className="mb-8">
           <OnboardingPagination
             totalScreens={onboardingData.length}
             currentIndex={currentIndex}
@@ -128,125 +137,22 @@ export default function OnboardingIndex() {
         {/* Commencer Button */}
         <TouchableOpacity
           onPress={handleNext}
-          style={styles.button}
+          className="bg-primary rounded-2xl py-4 mb-4 flex-row items-center justify-center gap-2"
           activeOpacity={0.8}
         >
-          <Text style={styles.buttonText}>Commencer</Text>
-          <Text style={styles.buttonArrow}>→</Text>
+          <Text className="text-text-primary text-lg font-semibold">
+            Commencer
+          </Text>
+          <AntDesign name="arrow-right" size={20} color="white" />
         </TouchableOpacity>
 
         {/* Skip Button */}
         <TouchableOpacity onPress={handleFinish} activeOpacity={0.7}>
-          <Text style={styles.skipText}>PASSER L'INTRO</Text>
+          <Text className="text-text-tertiary text-center text-sm">
+            PASSER L'INTRO
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: AppColors.background.primary,
-  },
-  logoContainer: {
-    position: "absolute",
-    top: 64,
-    left: 0,
-    right: 0,
-    zIndex: 10,
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  logoIcon: {
-    width: 40,
-    height: 40,
-    backgroundColor: AppColors.primary.DEFAULT,
-    borderRadius: 12,
-    alignItems: "center",
-    justifyContent: "center",
-    marginRight: 12,
-  },
-  logoEmoji: {
-    fontSize: 24,
-    fontWeight: "bold",
-  },
-  logoText: {
-    color: AppColors.text.primary,
-    fontSize: 24,
-    fontWeight: "bold",
-  },
-  screenContainer: {
-    flex: 1,
-    paddingHorizontal: 24,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  imageContainer: {
-    width: "100%",
-    height: 390,
-    // marginBottom: 10,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  image: {
-    width: "100%",
-    height: "100%",
-  },
-  textContainer: {
-    alignItems: "center",
-  },
-  title: {
-    color: AppColors.text.primary,
-    fontSize: 36,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 8,
-  },
-  titleHighlight: {
-    color: AppColors.primary.DEFAULT,
-    fontSize: 36,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 24,
-  },
-  description: {
-    color: AppColors.text.secondary,
-    fontSize: 16,
-    textAlign: "center",
-    lineHeight: 24,
-    paddingHorizontal: 16,
-  },
-  bottomSection: {
-    paddingHorizontal: 24,
-    paddingBottom: 48,
-  },
-  paginationContainer: {
-    marginBottom: 32,
-  },
-  button: {
-    backgroundColor: AppColors.primary.DEFAULT,
-    borderRadius: 16,
-    paddingVertical: 16,
-    marginBottom: 16,
-    alignItems: "center",
-    justifyContent: "center",
-    flexDirection: "row",
-  },
-  buttonText: {
-    color: AppColors.text.primary,
-    fontSize: 18,
-    fontWeight: "600",
-  },
-  buttonArrow: {
-    color: AppColors.text.primary,
-    fontSize: 18,
-    marginLeft: 8,
-  },
-  skipText: {
-    color: AppColors.text.tertiary,
-    textAlign: "center",
-    fontSize: 14,
-  },
-});
